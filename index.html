@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FB Token Maker 2026</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding: 50px; background: #f0f2f5; }
+        .card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 400px; }
+        button { width: 100%; padding: 12px; background: #1877f2; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        textarea { width: 100%; margin-top: 20px; height: 100px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Access Token Maker</h2>
+    <p>Step 1: Authenticate with Facebook</p>
+    <button id="loginBtn">Generate Token</button>
+    
+    <div id="outputArea" style="display:none;">
+        <p>Step 2: Your Access Token</p>
+        <textarea id="tokenResult" readonly></textarea>
+        <p style="font-size: 11px; color: #666;">Note: Keep this token secret. Do not share it.</p>
+    </div>
+</div>
+
+<script>
+  // Initialize the SDK
+  window.fbAsyncInit = function() {
+    FB.init({
+      appId      : 'YOUR_APP_ID_HERE', // Replace with your App ID from developers.facebook.com
+      cookie     : true,
+      xfbml      : true,
+      version    : 'v24.0'
+    });
+  };
+
+  document.getElementById('loginBtn').onclick = function() {
+    FB.login(function(response) {
+      if (response.authResponse) {
+        const token = response.authResponse.accessToken;
+        document.getElementById('outputArea').style.display = 'block';
+        document.getElementById('tokenResult').value = token;
+      } else {
+        alert('User cancelled login or did not fully authorize.');
+      }
+    }, {scope: 'public_profile,email,pages_read_engagement'}); // Add needed permissions here
+  };
+</script>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net"></script>
+
+</body>
+</html>
